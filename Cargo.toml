@@ -1,0 +1,12 @@
+[package]
+name = "proxy-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+async-trait = "0.1.89"
+http = "1.3.1"
+pingora = { version = "0.6.0", features = ["lb"] }
+serde = "1.0.228"
+serde_json = "1.0.145"
+tokio = { version = "1.48.0", features = ["full"] }

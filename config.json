@@ -1,0 +1,44 @@
+{
+  "projects": [
+    {
+      "id": "p1",
+      "name": "电商系统",
+      "domain": "127.0.0.1:6188",
+      "frontend_origins": [
+        "http://localhost:3000"
+      ],
+      "routes": [
+        {
+          "path": "",
+          "upstream": "httpbin.org",
+          "strip_prefix": false
+        },
+        {
+          "path": "/static",
+          "upstream": "locahost:8082",
+          "strip_prefix": false
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "用水系统",
+      "domain": "172.16.100.5:5555",
+      "frontend_origins": [
+        "https://www.example.com"
+      ],
+      "routes": [
+        {
+          "path": "/api/orders",
+          "upstream": "httpbin.org",
+          "strip_prefix": true
+        },
+        {
+          "path": "/waterUsage",
+          "upstream": "127.0.0.1:9905",
+          "strip_prefix": false
+        }
+      ]
+    }
+  ]
+}
