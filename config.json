@@ -10,7 +10,7 @@
       "routes": [
         {
           "path": "",
-          "upstream": "httpbin.org",
+          "upstream": "198.18.0.11:80",
           "strip_prefix": false
         },
         {
@@ -23,20 +23,20 @@
     {
       "id": "p2",
       "name": "用水系统",
-      "domain": "172.16.100.5:5555",
+      "domain": "127.0.0.1:8888",
       "frontend_origins": [
-        "https://www.example.com"
+        ""
       ],
       "routes": [
         {
-          "path": "/api/orders",
+          "path": "/",
           "upstream": "httpbin.org",
-          "strip_prefix": true
+          "strip_prefix": false
         },
         {
-          "path": "/waterUsage",
-          "upstream": "127.0.0.1:9905",
-          "strip_prefix": false
+          "path": "/bd",
+          "upstream": "https://www.baidu.com",
+          "strip_prefix": true
         }
       ]
     }

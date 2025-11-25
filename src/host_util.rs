@@ -1,5 +1,10 @@
+///判断是否为安全协议
+pub fn is_safe(addr_str: &str) -> bool {
+    addr_str.starts_with("https://") || addr_str.starts_with("HTTPS://")
+}
+
 /// 第一步：剥离地址中的协议前缀（http://、https://，忽略大小写）
-fn strip_protocol(addr_str: &str) -> &str {
+pub fn strip_protocol(addr_str: &str) -> &str {
     // 匹配 http:// 或 https://（大小写不敏感，如 HTTP://、Https://）
     if let Some(stripped) = addr_str
         .strip_prefix("http://")
